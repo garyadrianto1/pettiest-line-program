@@ -13,6 +13,8 @@ def output_path():
 
 
 def main():
+    if not ENTRY_LINE.strip() or not 1 <= len(ENTRY_LINE) <= 140:
+        raise ValueError("entry line fails the 1-140 character gate")
     with open(output_path(), "w", encoding="utf-8") as f:
         f.write(ENTRY_LINE)
 
